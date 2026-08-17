@@ -1,0 +1,2150 @@
+   /* المتغيرات الرئيسية والأساسيات */
+
+   :root {
+       --primary: #1e3a8a;
+       --primary-dark: #0f2b6d;
+       --primary-light: #3b82f6;
+       --secondary: #0d9488;
+       --secondary-dark: #0f766e;
+       --secondary-light: #2dd4bf;
+       --accent: #8b5cf6;
+       --dark: #0f172a;
+       --gray: #334155;
+       --light: #f8fafc;
+       --white: #ffffff;
+       --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+       --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+       --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+       --radius: 1rem;
+       --radius-sm: 0.75rem;
+       --radius-lg: 1.5rem;
+       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+       --danger: #ef4444;
+       --warning: #f59e0b;
+       --success: #10b981;
+       --dark-text: #0f172a;
+       --light-text: #64748b;
+       --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+   }
+
+   [data-theme="dark"] {
+       --primary: #60a5fa;
+       --primary-dark: #3b82f6;
+       --primary-light: #93c5fd;
+       --secondary: #2dd4bf;
+       --secondary-dark: #14b8a6;
+       --accent: #a78bfa;
+       --dark: #f1f5f9;
+       --gray: #cbd5e1;
+       --light: #1e293b;
+       --white: #0f172a;
+       --dark-text: #f1f5f9;
+       --light-text: #94a3b8;
+       --danger: #f87171;
+       --warning: #fbbf24;
+       --success: #34d399;
+       --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+       --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+       --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+       --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+   }
+
+   * {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+   }
+
+   html {
+       scroll-behavior: smooth;
+   }
+
+   body {
+       font-family: 'Segoe UI', 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+       background: var(--light);
+       color: var(--dark);
+       line-height: 1.6;
+       transition: background 0.3s ease, color 0.3s ease;
+       min-height: 100vh;
+   }
+
+   ::-webkit-scrollbar {
+       width: 10px;
+   }
+
+   ::-webkit-scrollbar-track {
+       background: var(--light);
+   }
+
+   ::-webkit-scrollbar-thumb {
+       background: var(--primary);
+       border-radius: 10px;
+   }
+
+   ::-webkit-scrollbar-thumb:hover {
+       background: var(--primary-light);
+   }
+
+   .hidden {
+       display: none;
+   }
+
+   ::selection {
+       background: var(--primary);
+       color: white;
+   }
+
+   /* المكونات المشتركة (Header, Footer, Dark Mode) */
+
+   /* زر تبديل الوضع المظلم */
+   .darkmode-toggle {
+       position: fixed;
+       bottom: 2rem;
+       left: 2rem;
+       z-index: 1000;
+       background: var(--primary);
+       color: white;
+       border: none;
+       width: 50px;
+       height: 50px;
+       border-radius: 50%;
+       cursor: pointer;
+       box-shadow: var(--shadow-lg);
+       transition: var(--transition);
+       font-size: 1.5rem;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+   }
+
+   .darkmode-toggle:hover {
+       transform: scale(1.1);
+       background: var(--primary-dark);
+   }
+
+   /* زر العودة للأعلى */
+   .scroll-top-btn {
+       position: fixed;
+       bottom: 80px;
+       right: 20px;
+       width: 45px;
+       height: 45px;
+       border-radius: 50%;
+       background: linear-gradient(135deg, var(--primary), var(--secondary));
+       color: white;
+       border: none;
+       cursor: pointer;
+       font-size: 1.3rem;
+       display: none;
+       z-index: 999;
+       box-shadow: var(--shadow-lg);
+       transition: var(--transition);
+       align-items: center;
+       justify-content: center;
+   }
+
+   .scroll-top-btn:hover {
+       transform: translateY(-3px);
+   }
+
+   /* رأس الصفحة (Header) */
+   .header-section {
+       background: var(--white);
+       backdrop-filter: blur(10px);
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 0.75rem 1rem;
+       box-shadow: var(--shadow-md);
+       position: sticky;
+       top: 0;
+       z-index: 100;
+       flex-wrap: wrap;
+       gap: 0.75rem;
+       width: 100%;
+   }
+
+   .header-section img {
+       width: 55px;
+       height: 55px;
+       border-radius: 50%;
+       object-fit: cover;
+       box-shadow: var(--shadow-sm);
+       flex-shrink: 0;
+   }
+
+   .header-section section {
+       text-align: center;
+       flex: 1;
+       padding: 0 0.5rem;
+   }
+
+   .header-section h1 {
+       font-size: 1.1rem;
+       background: linear-gradient(135deg, var(--primary), var(--secondary));
+       background-clip: text;
+       -webkit-background-clip: text;
+       -webkit-text-fill-color: transparent;
+       margin: 0;
+   }
+
+   .header-section p {
+       font-size: 0.7rem;
+       color: var(--gray);
+       margin: 0;
+   }
+
+   /* التنقل العادي للشاشات الكبيرة */
+   .desktop-nav {
+       display: block;
+   }
+
+   .desktop-nav ul {
+       display: flex;
+       gap: 0.5rem;
+       list-style: none;
+       flex-wrap: wrap;
+   }
+
+   .desktop-nav ul li a {
+       display: inline-block;
+       padding: 0.5rem 1rem;
+       text-decoration: none;
+       color: var(--dark);
+       font-weight: 700;
+       border-radius: 2rem;
+       transition: var(--transition);
+       background: transparent;
+       font-size: 1rem;
+   }
+
+   .desktop-nav ul li a:hover,
+   .desktop-nav ul li a.active {
+       background: var(--primary);
+       color: white;
+       transform: translateY(-2px);
+       box-shadow: var(--shadow-sm);
+   }
+
+   /* قائمة الهامبرجر */
+   .hamburger {
+       display: none;
+       flex-direction: column;
+       justify-content: space-between;
+       width: 30px;
+       height: 21px;
+       background: transparent;
+       border: none;
+       cursor: pointer;
+       padding: 0;
+       z-index: 1001;
+   }
+
+   .hamburger span {
+       width: 100%;
+       height: 3px;
+       background: var(--dark);
+       border-radius: 3px;
+       transition: all 0.3s ease;
+   }
+
+   .hamburger.active span:nth-child(1) {
+       transform: translateY(9px) rotate(45deg);
+   }
+
+   .hamburger.active span:nth-child(2) {
+       opacity: 0;
+   }
+
+   .hamburger.active span:nth-child(3) {
+       transform: translateY(-9px) rotate(-45deg);
+   }
+
+   /* القائمة المنبثقة */
+   .nav-menu {
+       position: fixed;
+       top: 0;
+       right: -100%;
+       width: 80%;
+       max-width: 350px;
+       height: 100vh;
+       background: var(--white);
+       backdrop-filter: blur(10px);
+       box-shadow: var(--shadow-lg);
+       z-index: 999;
+       transition: right 0.3s ease;
+       padding: 5rem 1.5rem 2rem;
+       overflow-y: auto;
+   }
+
+   .nav-menu.show {
+       right: 0;
+   }
+
+   .nav-menu ul {
+       list-style: none;
+       display: flex;
+       flex-direction: column;
+       gap: 0.5rem;
+   }
+
+   .nav-menu ul li a {
+       display: block;
+       padding: 0.8rem 1rem;
+       text-decoration: none;
+       color: var(--dark);
+       font-weight: 600;
+       border-radius: var(--radius-sm);
+       transition: var(--transition);
+       text-align: center;
+   }
+
+   .nav-menu ul li a:hover,
+   .nav-menu ul li a.active {
+       background: var(--primary);
+       color: white;
+   }
+
+   .menu-overlay {
+       position: fixed;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       background: rgba(0, 0, 0, 0.5);
+       z-index: 998;
+       opacity: 0;
+       visibility: hidden;
+       transition: all 0.3s ease;
+   }
+
+   .menu-overlay.active {
+       opacity: 1;
+       visibility: visible;
+   }
+
+   /* التذييل (Footer) */
+   footer {
+       background: linear-gradient(135deg, var(--primary-dark), var(--dark));
+       color: white;
+       padding: 2rem 1.5rem 1rem;
+       margin-top: 3rem;
+       border-radius: 1.5rem 1.5rem 0 0;
+   }
+
+   .contact-social {
+       display: flex;
+       justify-content: space-between;
+       flex-wrap: wrap;
+       gap: 1.5rem;
+       max-width: 1200px;
+       margin: 0 auto;
+   }
+
+   .contact-info h3,
+   .social-media h3 {
+       margin-bottom: 0.75rem;
+       position: relative;
+       font-size: 1.1rem;
+   }
+
+   .contact-info h3::after {
+       content: '';
+       width: 40px;
+       height: 3px;
+       background: var(--secondary);
+       display: block;
+       margin-top: 0.4rem;
+   }
+
+   .contact-info p {
+       font-size: 0.85rem;
+       margin: 0.3rem 0;
+   }
+
+   .social-links {
+       display: flex;
+       gap: 0.8rem;
+   }
+
+   .social-links a {
+       background: rgba(255, 255, 255, 0.1);
+       width: 36px;
+       height: 36px;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       transition: var(--transition);
+       color: white;
+       text-decoration: none;
+   }
+
+   .social-links a:hover {
+       background: var(--secondary);
+       transform: translateY(-3px);
+   }
+
+   footer>p {
+       text-align: center;
+       margin-top: 1.5rem;
+       padding-top: 0.8rem;
+       border-top: 1px solid rgba(255, 255, 255, 0.2);
+       font-size: 0.75rem;
+   }
+
+   /* إشعارات التوست */
+   .toast {
+       position: fixed;
+       bottom: 80px;
+       right: 20px;
+       padding: 10px 20px;
+       border-radius: 12px;
+       font-weight: bold;
+       z-index: 9999;
+       animation: slideIn 0.3s ease;
+       font-size: 0.9rem;
+   }
+
+   .toast-success {
+       background-color: var(--success);
+       color: white;
+   }
+
+   .toast-error {
+       background-color: var(--danger);
+       color: white;
+   }
+
+   @keyframes slideIn {
+       from {
+           transform: translateX(100%);
+           opacity: 0;
+       }
+
+       to {
+           transform: translateX(0);
+           opacity: 1;
+       }
+   }
+
+   @keyframes slideOut {
+       from {
+           transform: translateX(0);
+           opacity: 1;
+       }
+
+       to {
+           transform: translateX(100%);
+           opacity: 0;
+       }
+   }
+
+   /* الصفحة الرئيسية (index.html) */
+
+   .bannerindex {
+       background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+       color: white;
+       font-weight: 900;
+       font-size: 1.2rem;
+       padding: 2rem 1.5rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+       text-align: center;
+   }
+
+   .container {
+       margin: 2rem auto;
+       padding: 0 1rem;
+   }
+
+   .container>div {
+       background: var(--white);
+       border-radius: var(--radius);
+       padding: 1.25rem;
+       margin-bottom: 1.25rem;
+       box-shadow: var(--shadow-sm);
+       transition: var(--transition);
+   }
+
+   .container>div:hover {
+       transform: translateX(-5px);
+   }
+
+   .container h2 {
+       color: var(--primary);
+       border-right: 5px solid var(--secondary);
+       padding-right: 1rem;
+       margin-bottom: 1rem;
+       font-size: 1.3rem;
+   }
+
+   .container ul {
+       list-style: none;
+   }
+
+   .container li {
+       padding: 0.6rem 1rem;
+       margin: 0.4rem 0;
+       background: var(--light);
+       border-radius: var(--radius-sm);
+       transition: var(--transition);
+   }
+
+   .highlight {
+       color: var(--secondary);
+       font-weight: bold;
+   }
+
+   /* صفحة التخصصات (depart.html) */
+
+   .depart-header {
+       background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+       color: white;
+       font-weight: 900;
+       font-size: 1.2rem;
+       padding: 2rem 1.5rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+       text-align: center;
+   }
+
+   .departments {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+       gap: 1.5rem;
+       margin: 2rem auto;
+       padding: 0 1rem;
+   }
+
+   .card {
+       background: var(--white);
+       border-radius: var(--radius);
+       padding: 1.25rem;
+       box-shadow: var(--shadow-md);
+       transition: var(--transition);
+       border: 1px solid rgba(0, 0, 0, 0.05);
+   }
+
+   .card:hover {
+       transform: translateY(-8px);
+       box-shadow: var(--shadow-lg);
+   }
+
+   .card img {
+       width: 100%;
+       height: 200px;
+       border-radius: var(--radius);
+       margin-bottom: 1rem;
+       object-fit: cover;
+   }
+
+   .card i {
+       font-size: 2.5rem;
+       color: var(--primary);
+       margin-bottom: 1rem;
+   }
+
+   .card h2,
+   .card h3 {
+       color: var(--primary);
+       margin-bottom: 0.75rem;
+   }
+
+   .card ul {
+       list-style: none;
+       margin-top: 0.5rem;
+   }
+
+   .card li {
+       padding: 0.5rem 0;
+       border-bottom: 1px dashed #e2e8f0;
+   }
+
+   /* صفحة هيئة التدريس (faculty.html) */
+
+   .faculty-header {
+       background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+       color: white;
+       font-weight: 900;
+       font-size: 1.2rem;
+       padding: 2rem 1.5rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+       text-align: center;
+   }
+
+   .faculty-section {
+       max-width: 1600px;
+       margin: 2rem auto;
+       padding: 0 1rem;
+   }
+
+   .faculty-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+       gap: 1.5rem;
+   }
+
+   .faculty-card {
+       background: var(--white);
+       border-radius: var(--radius);
+       overflow: hidden;
+       box-shadow: var(--shadow-md);
+       transition: var(--transition);
+       border: 1px solid rgba(0, 0, 0, 0.05);
+   }
+
+   .faculty-card:hover {
+       transform: translateY(-8px);
+       box-shadow: var(--shadow-lg);
+   }
+
+   .faculty-image {
+       width: 100%;
+       height: 200px;
+       background: linear-gradient(135deg, var(--primary-light), var(--primary));
+       display: flex;
+       align-items: center;
+       justify-content: center;
+   }
+
+   .faculty-image i {
+       font-size: 4.5rem;
+       color: white;
+       opacity: 0.8;
+   }
+
+   .faculty-info {
+       padding: 1.25rem;
+   }
+
+   .faculty-info h3 {
+       font-size: 1.2rem;
+       color: var(--primary);
+       margin-bottom: 0.2rem;
+   }
+
+   .faculty-title {
+       color: var(--secondary);
+       font-size: 0.8rem;
+       margin-bottom: 0.6rem;
+       font-weight: bold;
+   }
+
+   .faculty-bio {
+       color: var(--gray);
+       font-size: 0.85rem;
+       line-height: 1.5;
+       margin-bottom: 0.8rem;
+   }
+
+   .faculty-stats {
+       display: flex;
+       gap: 0.8rem;
+       flex-wrap: wrap;
+       margin-bottom: 0.8rem;
+       padding-bottom: 0.8rem;
+       border-bottom: 1px solid #e2e8f0;
+   }
+
+   .faculty-stats span {
+       font-size: 0.75rem;
+       color: var(--gray);
+   }
+
+   .faculty-stats i {
+       margin-left: 0.3rem;
+       color: var(--primary);
+   }
+
+   .faculty-social {
+       display: flex;
+       gap: 0.6rem;
+   }
+
+   .faculty-social a {
+       width: 30px;
+       height: 30px;
+       border-radius: 50%;
+       background: var(--light);
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       color: var(--primary);
+       transition: var(--transition);
+       text-decoration: none;
+   }
+
+   .faculty-social a:hover {
+       background: var(--primary);
+       color: white;
+       transform: translateY(-2px);
+   }
+
+   /* صفحة الإنجازات (achievements.html) */
+
+   .achievements-section {
+       max-width: 1600px;
+       margin: 2rem auto;
+       padding: 0 1rem;
+   }
+
+   .achievements-stats {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+       gap: 1rem;
+       margin-bottom: 2rem;
+   }
+
+   .achievements-stats .stat-card {
+       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+       color: var(--light);
+       text-align: center;
+       padding: 1.25rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-md);
+   }
+
+   .achievements-stats .stat-card i {
+       font-size: 2rem;
+       margin-bottom: 0.6rem;
+   }
+
+   .achievements-stats .stat-card .number {
+       font-size: 1.6rem;
+       font-weight: bold;
+   }
+
+   .achievements-stats .stat-card .label {
+       font-size: 0.8rem;
+       opacity: 0.9;
+   }
+
+   .achievements-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+       gap: 1.5rem;
+   }
+
+   .achievement-card {
+       background: var(--white);
+       border-radius: var(--radius);
+       padding: 1.25rem;
+       box-shadow: var(--shadow-md);
+       transition: var(--transition);
+       border-right: 4px solid var(--secondary);
+   }
+
+   .achievement-card:hover {
+       transform: translateX(-5px);
+   }
+
+   .achievement-card i {
+       font-size: 1.8rem;
+       color: var(--secondary);
+       margin-bottom: 0.8rem;
+   }
+
+   .achievement-card h3 {
+       color: var(--primary);
+       margin-bottom: 0.4rem;
+       font-size: 1.1rem;
+   }
+
+   .achievement-card .date {
+       font-size: 0.75rem;
+       color: var(--gray);
+       margin-bottom: 0.6rem;
+       display: block;
+   }
+
+   .achievement-card p {
+       color: var(--gray);
+       line-height: 1.5;
+       font-size: 0.85rem;
+   }
+
+   /* صفحة الأخبار (news.html) */
+
+   .news-header {
+       background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+       color: white;
+       font-weight: 900;
+       font-size: 1.2rem;
+       padding: 2rem 1.5rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+       text-align: center;
+   }
+
+   .news-section {
+       max-width: 1600px;
+       margin: 2rem auto;
+       padding: 0 1rem;
+   }
+
+   .news-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+       gap: 1.5rem;
+   }
+
+   .news-card {
+       background: var(--white);
+       border-radius: var(--radius);
+       overflow: hidden;
+       box-shadow: var(--shadow-md);
+       transition: var(--transition);
+   }
+
+   .news-card:hover {
+       transform: translateY(-5px);
+       box-shadow: var(--shadow-lg);
+   }
+
+   .news-date {
+       background: linear-gradient(135deg, var(--primary), var(--secondary));
+       padding: 0.4rem;
+       text-align: center;
+       color: white;
+   }
+
+   .news-date .day {
+       font-size: 1.5rem;
+       font-weight: bold;
+       line-height: 1;
+   }
+
+   .news-date .month {
+       font-size: 0.7rem;
+   }
+
+   .news-content {
+       padding: 1.25rem;
+   }
+
+   .news-content h3 {
+       color: var(--primary);
+       margin-bottom: 0.4rem;
+       font-size: 1.1rem;
+   }
+
+   .news-badge {
+       display: inline-block;
+       background: rgba(59, 130, 246, 0.1);
+       color: var(--primary);
+       padding: 0.2rem 0.6rem;
+       border-radius: 2rem;
+       font-size: 0.65rem;
+       margin-bottom: 0.6rem;
+   }
+
+   .news-content p {
+       color: var(--gray);
+       line-height: 1.5;
+       margin-bottom: 0.8rem;
+       font-size: 0.85rem;
+   }
+
+   .read-more {
+       color: var(--primary);
+       text-decoration: none;
+       font-weight: bold;
+       font-size: 0.85rem;
+       transition: var(--transition);
+       display: inline-flex;
+       align-items: center;
+       gap: 0.3rem;
+   }
+
+   .read-more:hover {
+       color: var(--secondary);
+       gap: 0.6rem;
+   }
+
+   /* صفحة اختبار القدرات (exam.html) */
+
+   .exam-header {
+       background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+       color: white;
+       font-weight: 900;
+       font-size: 1.2rem;
+       padding: 2rem 1.5rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+       text-align: center;
+   }
+
+   .exam-container {
+       max-width: 1100px;
+       margin: 1.5rem auto;
+       padding: 0 1rem;
+   }
+
+   .progress-bar {
+       background: #e2e8f0;
+       border-radius: 10px;
+       height: 8px;
+       margin: 1rem 0;
+       overflow: hidden;
+   }
+
+   .progress-fill {
+       background: linear-gradient(135deg, var(--primary), var(--secondary));
+       width: 0%;
+       height: 100%;
+       border-radius: 10px;
+       transition: width 0.3s ease;
+   }
+
+   .question-counter {
+       text-align: center;
+       font-size: 0.85rem;
+       color: var(--gray);
+       margin-bottom: 1rem;
+   }
+
+   .question-card {
+       background: var(--white);
+       border-radius: var(--radius-lg);
+       padding: 1.5rem;
+       box-shadow: var(--shadow-lg);
+       margin-bottom: 1.5rem;
+   }
+
+   .question-text {
+       font-size: 1.2rem;
+       font-weight: bold;
+       color: var(--dark);
+       margin-bottom: 1.25rem;
+       padding-bottom: 0.75rem;
+       border-bottom: 2px solid var(--primary);
+   }
+
+   .options {
+       display: flex;
+       flex-direction: column;
+       gap: 0.8rem;
+   }
+
+   .option {
+       display: flex;
+       align-items: center;
+       gap: 0.8rem;
+       padding: 0.8rem;
+       background: var(--light);
+       border-radius: var(--radius-sm);
+       cursor: pointer;
+       transition: all 0.3s ease;
+       border: 2px solid transparent;
+   }
+
+   .option:hover {
+       background: #e2e8f0;
+       transform: translateX(-5px);
+   }
+
+   .option.selected {
+       border-color: var(--primary);
+       background: rgba(59, 130, 246, 0.1);
+   }
+
+   .option input {
+       width: 18px;
+       height: 18px;
+       cursor: pointer;
+       accent-color: var(--primary);
+   }
+
+   .option label {
+       flex: 1;
+       cursor: pointer;
+       margin: 0;
+       font-weight: normal;
+       color: var(--dark);
+       font-size: 0.95rem;
+   }
+
+   .nav-buttons {
+       display: flex;
+       justify-content: space-between;
+       gap: 1rem;
+       margin-top: 1.5rem;
+   }
+
+   .nav-btn {
+       padding: 0.7rem 1.2rem;
+       background: var(--gray);
+       color: white;
+       border: none;
+       border-radius: var(--radius-sm);
+       font-size: 0.95rem;
+       font-weight: bold;
+       cursor: pointer;
+       transition: var(--transition);
+       width: auto;
+   }
+
+   .nav-btn:hover {
+       transform: translateY(-2px);
+       box-shadow: var(--shadow-sm);
+   }
+
+   .nav-btn i {
+       margin: 0 5px;
+   }
+
+   /* نتائج الاختبار */
+   .results-container {
+       max-width: 1000px;
+       margin: 1.5rem auto;
+       padding: 0 1rem;
+   }
+
+   .result-card {
+       background: var(--white);
+       border-radius: var(--radius-lg);
+       padding: 1.5rem;
+       box-shadow: var(--shadow-lg);
+       margin-bottom: 1.5rem;
+       text-align: center;
+   }
+
+   .score-circle {
+       width: 180px;
+       height: 180px;
+       margin: 0 auto 1.25rem;
+   }
+
+   .specialty-rank {
+       display: flex;
+       flex-direction: column;
+       gap: 0.8rem;
+       margin-top: 1.5rem;
+   }
+
+   .rank-item {
+       display: flex;
+       align-items: center;
+       gap: 0.8rem;
+       padding: 0.8rem;
+       background: var(--light);
+       border-radius: var(--radius-sm);
+       transition: all 0.3s ease;
+   }
+
+   .rank-item:hover {
+       transform: translateX(-5px);
+   }
+
+   .rank-number {
+       width: 38px;
+       height: 38px;
+       background: var(--primary);
+       color: white;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-weight: bold;
+       font-size: 1.1rem;
+       flex-shrink: 0;
+   }
+
+   .rank-number.top1 {
+       background: linear-gradient(135deg, #fbbf24, #f59e0b);
+   }
+
+   .rank-number.top2 {
+       background: linear-gradient(135deg, #94a3b8, #64748b);
+   }
+
+   .rank-number.top3 {
+       background: linear-gradient(135deg, #cd7f5a, #b45309);
+   }
+
+   .rank-info {
+       flex: 1;
+       text-align: right;
+   }
+
+   .rank-title {
+       font-size: 1.1rem;
+       font-weight: bold;
+       color: var(--dark);
+   }
+
+   .rank-description {
+       font-size: 0.8rem;
+       color: var(--primary);
+       margin-top: 0.2rem;
+   }
+
+   .rank-score {
+       font-size: 1.3rem;
+       font-weight: bold;
+       color: var(--primary);
+       flex-shrink: 0;
+   }
+
+   .result-buttons {
+       display: flex;
+       justify-content: center;
+       gap: 1rem;
+       margin-top: 1.5rem;
+       flex-wrap: wrap;
+   }
+
+   .restart-btn {
+       background: var(--primary);
+       color: white;
+       border: none;
+       padding: 0.7rem 1.5rem;
+       border-radius: var(--radius-sm);
+       font-size: 0.95rem;
+       font-weight: bold;
+       cursor: pointer;
+       transition: var(--transition);
+       width: auto;
+   }
+
+   .restart-btn:hover {
+       transform: translateY(-2px);
+       box-shadow: var(--shadow-sm);
+   }
+
+   .register-link {
+       background: var(--secondary);
+       color: white;
+       text-decoration: none;
+       padding: 0.7rem 1.5rem;
+       border-radius: var(--radius-sm);
+       font-size: 0.95rem;
+       font-weight: bold;
+       transition: var(--transition);
+       display: inline-block;
+   }
+
+   .register-link:hover {
+       transform: translateY(-2px);
+       box-shadow: var(--shadow-sm);
+   }
+
+   .recommendation-box {
+       margin-top: 1.25rem;
+       padding: 1rem;
+       border-radius: var(--radius-sm);
+       text-align: center;
+   }
+
+   /* صفحة الأسئلة الشائعة (faq.html) */
+
+   .faq-header {
+       background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+       color: white;
+       font-weight: 900;
+       font-size: 1.2rem;
+       padding: 2rem 1.5rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+       text-align: center;
+   }
+
+   .faq-container {
+       max-width: 1200px;
+       margin: 1.5rem auto;
+       padding: 0 1rem;
+   }
+
+   .faq-search {
+       position: relative;
+       margin-bottom: 1.5rem;
+   }
+
+   .faq-search i {
+       position: absolute;
+       right: 1rem;
+       top: 50%;
+       transform: translateY(-50%);
+       color: var(--gray);
+   }
+
+   .faq-search input {
+       width: 100%;
+       padding: 0.8rem 3rem 0.8rem 1rem;
+       border: 2px solid #e2e8f0;
+       border-radius: 2rem;
+       font-size: 0.9rem;
+       background: var(--white);
+       transition: var(--transition);
+   }
+
+   .faq-search input:focus {
+       border-color: var(--primary);
+       outline: none;
+   }
+
+   .faq-filters {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 0.6rem;
+       justify-content: center;
+       margin-bottom: 1.5rem;
+   }
+
+   .filter-btn {
+       padding: 0.4rem 1rem;
+       border: none;
+       border-radius: 2rem;
+       background: var(--light);
+       color: var(--dark);
+       cursor: pointer;
+       transition: var(--transition);
+       font-size: 0.85rem;
+       width: auto;
+   }
+
+   .filter-btn:hover,
+   .filter-btn.active {
+       background: var(--primary);
+       color: white;
+       transform: translateY(-2px);
+   }
+
+   .faq-category {
+       margin-bottom: 2rem;
+   }
+
+   .faq-category>h2 {
+       color: var(--primary);
+       font-size: 1.3rem;
+       margin-bottom: 1.2rem;
+       padding-bottom: 0.4rem;
+       border-bottom: 3px solid var(--secondary);
+       display: inline-block;
+   }
+
+   .faq-category>h2 i {
+       margin-left: 0.4rem;
+   }
+
+   .faq-item {
+       background: var(--white);
+       border-radius: var(--radius-sm);
+       margin-bottom: 0.8rem;
+       box-shadow: var(--shadow-sm);
+       overflow: hidden;
+       transition: var(--transition);
+   }
+
+   .faq-item:hover {
+       box-shadow: var(--shadow-md);
+   }
+
+   .faq-question {
+       width: 100%;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 1rem 1.2rem;
+       background: var(--white);
+       border: none;
+       cursor: pointer;
+       font-size: 0.95rem;
+       font-weight: bold;
+       color: var(--dark);
+       transition: var(--transition);
+       text-align: right;
+   }
+
+   .faq-question span {
+       display: flex;
+       align-items: center;
+       gap: 0.4rem;
+   }
+
+   .faq-question span i {
+       color: var(--primary);
+   }
+
+   .faq-question i:last-child {
+       transition: transform 0.3s ease;
+       color: var(--gray);
+   }
+
+   .faq-item.active .faq-question i:last-child {
+       transform: rotate(180deg);
+   }
+
+   .faq-answer {
+       max-height: 0;
+       overflow: hidden;
+       transition: max-height 0.4s ease-out;
+       padding: 0 1.2rem;
+       border-top: none;
+   }
+
+   .faq-item.active .faq-answer {
+       max-height: 500px;
+       padding: 0 1.2rem 1rem 1.2rem;
+       border-top: 1px solid #e2e8f0;
+   }
+
+   .faq-answer p,
+   .faq-answer ul {
+       margin: 0.6rem 0;
+       color: var(--dark);
+       font-size: 0.9rem;
+   }
+
+   .faq-answer ul {
+       padding-right: 1.2rem;
+   }
+
+   .faq-answer li {
+       margin: 0.3rem 0;
+   }
+
+   .faq-answer a {
+       color: var(--primary);
+       text-decoration: none;
+       font-weight: bold;
+   }
+
+   .faq-answer a:hover {
+       text-decoration: underline;
+   }
+
+   .faq-contact {
+       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+       border-radius: var(--radius-lg);
+       padding: 1.5rem;
+       text-align: center;
+       color: white;
+       margin-top: 1.5rem;
+   }
+
+   .faq-contact i {
+       font-size: 2rem;
+       margin-bottom: 0.8rem;
+   }
+
+   .faq-contact h3 {
+       font-size: 1.3rem;
+       margin-bottom: 0.4rem;
+   }
+
+   .faq-contact p {
+       margin-bottom: 1.2rem;
+       opacity: 0.9;
+       font-size: 0.9rem;
+   }
+
+   .faq-contact-buttons {
+       display: flex;
+       justify-content: center;
+       gap: 0.8rem;
+       flex-wrap: wrap;
+   }
+
+   .btn-primary,
+   .btn-secondary {
+       padding: 0.6rem 1.2rem;
+       border-radius: 2rem;
+       text-decoration: none;
+       font-weight: bold;
+       transition: var(--transition);
+       font-size: 0.9rem;
+   }
+
+   .btn-primary {
+       background: white;
+       color: var(--primary);
+   }
+
+   .btn-primary:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+   }
+
+   .btn-secondary {
+       background: rgba(255, 255, 255, 0.2);
+       color: white;
+       border: 1px solid white;
+   }
+
+   .btn-secondary:hover {
+       background: white;
+       color: var(--primary);
+       transform: translateY(-2px);
+   }
+
+   /* صفحة التسجيل (registration.html) */
+
+   .registr-header {
+       background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+       color: white;
+       font-weight: 900;
+       font-size: 1.2rem;
+       padding: 2rem 1.5rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+       text-align: center;
+   }
+
+   .steps {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+       gap: 1.5rem;
+       margin: 2rem auto;
+       padding: 0 1rem;
+   }
+
+   .steps .card {
+       text-align: center;
+   }
+
+   .steps .card i {
+       font-size: 2rem;
+       margin-bottom: 0.5rem;
+   }
+
+   .requirements,
+   .documents {
+       background: var(--white);
+       border-radius: var(--radius);
+       padding: 1.25rem;
+       margin: 1.5rem auto;
+       box-shadow: var(--shadow-md);
+       border: 1px solid rgba(0, 0, 0, 0.05);
+       max-width: 1200px;
+   }
+
+   .requirements h2,
+   .documents h2,
+   .register-section h2 {
+       color: var(--primary);
+       margin-bottom: 1rem;
+       border-right: 5px solid var(--secondary);
+       padding-right: 1rem;
+       font-size: 1.3rem;
+   }
+
+   .requirements ul,
+   .documents ul {
+       list-style: none;
+       padding-right: 1.5rem;
+   }
+
+   .requirements li,
+   .documents li {
+       padding: 0.4rem 0;
+       position: relative;
+       color: var(--dark);
+   }
+
+   .requirements li::before,
+   .documents li::before {
+       content: "•";
+       color: var(--primary);
+       font-weight: bold;
+       position: absolute;
+       right: -1rem;
+   }
+
+   .register-section {
+       background: var(--white);
+       border-radius: var(--radius);
+       padding: 1.5rem;
+       box-shadow: var(--shadow-lg);
+       margin: 1.5rem auto;
+       max-width: 1200px;
+   }
+
+   .register-section p {
+       text-align: center;
+       color: var(--gray);
+       margin-bottom: 1.5rem;
+   }
+
+   /* صفحة اتصل بنا (contact.html) */
+
+   .contact-header {
+       background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+       color: white;
+       font-weight: 900;
+       font-size: 1.2rem;
+       padding: 2rem 1.5rem;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+       text-align: center;
+   }
+
+   .contact-section {
+       margin: 2rem auto;
+       padding: 0 1rem;
+       text-align: center;
+   }
+
+   .contact-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+       gap: 1.5rem;
+       margin-bottom: 2rem;
+   }
+
+   .contact-card {
+       padding: 1.5rem;
+       background: var(--white);
+       border-radius: var(--radius);
+       box-shadow: var(--shadow-lg);
+   }
+
+   .contact-card i {
+       font-size: 2.5rem;
+       color: var(--primary);
+   }
+
+   .contact-card h3 {
+       margin-top: 0.75rem;
+       color: var(--primary);
+       font-size: 1.1rem;
+   }
+
+   .contact-card p {
+       color: var(--gray);
+       font-size: 0.9rem;
+   }
+
+   .contact-form {
+       background: var(--white);
+       border-radius: var(--radius);
+       padding: 1.5rem;
+       box-shadow: var(--shadow-lg);
+       margin: 1.5rem auto;
+       max-width: 800px;
+   }
+
+   .contact-form h3 {
+       text-align: center;
+       color: var(--primary);
+       margin-bottom: 1.25rem;
+   }
+
+   /* كابتشا */
+   .captcha-container {
+       background: var(--light);
+       padding: 0.8rem;
+       border-radius: var(--radius-sm);
+       margin-bottom: 1rem;
+       display: flex;
+       align-items: center;
+       gap: 0.8rem;
+       flex-wrap: wrap;
+   }
+
+   .captcha-code {
+       background: linear-gradient(135deg, var(--primary), var(--secondary));
+       color: white;
+       padding: 0.4rem 0.8rem;
+       border-radius: 0.5rem;
+       font-family: monospace;
+       font-size: 1.1rem;
+       letter-spacing: 3px;
+       font-weight: bold;
+   }
+
+   .captcha-input {
+       flex: 1;
+       min-width: 120px;
+   }
+
+   .captcha-refresh {
+       background: var(--gray);
+       color: white;
+       border: none;
+       padding: 0.4rem 0.8rem;
+       border-radius: 0.5rem;
+       cursor: pointer;
+       width: auto;
+   }
+
+   .captcha-refresh:hover {
+       background: var(--primary);
+   }
+
+   /* صفحة الملف الأكاديمي (dashboard.html) */
+
+   /* شاشة تسجيل الدخول */
+   .login-overlay {
+       position: fixed;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       background: linear-gradient(135deg, #0f172a, #1e3a8a);
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       z-index: 2000;
+       backdrop-filter: blur(5px);
+   }
+
+   .login-card {
+       background: var(--white);
+       width: 90%;
+       max-width: 400px;
+       border-radius: 1.5rem;
+       padding: 1.5rem;
+       text-align: center;
+       box-shadow: var(--shadow);
+       animation: fadeInUp 0.5s ease;
+   }
+
+   .login-header i {
+       font-size: 2.5rem;
+       color: var(--primary);
+       margin-bottom: 0.8rem;
+   }
+
+   .login-header h2 {
+       color: var(--dark-text);
+       margin-bottom: 0.3rem;
+       font-size: 1.3rem;
+   }
+
+   .login-header p {
+       color: var(--light-text);
+       font-size: 0.8rem;
+       margin-bottom: 1.2rem;
+   }
+
+   .login-card .form-group {
+       text-align: right;
+       margin-bottom: 0.8rem;
+   }
+
+   .login-card label {
+       display: block;
+       font-weight: 600;
+       margin-bottom: 0.3rem;
+       color: var(--dark-text);
+       font-size: 0.85rem;
+   }
+
+   .login-card input {
+       width: 100%;
+       padding: 0.7rem;
+       border: 1px solid #cbd5e1;
+       border-radius: var(--radius-sm);
+       font-size: 0.9rem;
+       transition: 0.2s;
+   }
+
+   .login-card input:focus {
+       border-color: var(--primary);
+       outline: none;
+       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+   }
+
+   .login-btn {
+       width: 100%;
+       background: var(--primary);
+       color: white;
+       border: none;
+       padding: 0.7rem;
+       border-radius: var(--radius-sm);
+       font-weight: bold;
+       font-size: 0.95rem;
+       cursor: pointer;
+       margin-top: 0.8rem;
+       transition: 0.2s;
+   }
+
+   .login-btn:hover {
+       background: var(--primary-light);
+       transform: translateY(-2px);
+   }
+
+   .demo-info {
+       margin-top: 1.2rem;
+       background: #f1f5f9;
+       padding: 0.4rem;
+       border-radius: var(--radius-sm);
+       font-size: 0.75rem;
+   }
+
+   /* لوحة التحكم */
+   .dashboard-container {
+       max-width: 1600px;
+       margin: 0 auto;
+       padding: 1rem;
+   }
+
+   .welcome-card {
+       background: linear-gradient(135deg, var(--primary), #2d4a8f);
+       color: white;
+       padding: 1.2rem 1.5rem;
+       border-radius: 1.2rem;
+       margin-bottom: 1.5rem;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       flex-wrap: wrap;
+       gap: 0.8rem;
+   }
+
+   .welcome-card h2 {
+       font-size: 1.3rem;
+       margin-bottom: 0.3rem;
+   }
+
+   .welcome-card p {
+       font-size: 0.85rem;
+       opacity: 0.9;
+   }
+
+   .academic-year-badge {
+       background: rgba(255, 255, 255, 0.2);
+       padding: 0.4rem 0.8rem;
+       border-radius: 2rem;
+       font-size: 0.75rem;
+   }
+
+   /* البطاقات الإحصائية */
+   .stats-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+       gap: 1rem;
+       margin-bottom: 1.5rem;
+   }
+
+   .stats-grid .stat-card {
+       background: var(--white);
+       padding: 1rem;
+       border-radius: var(--radius-sm);
+       text-align: center;
+       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+       transition: 0.3s;
+   }
+
+   .stats-grid .stat-card:hover {
+       transform: translateY(-5px);
+   }
+
+   .stats-grid .stat-card i {
+       font-size: 1.8rem;
+       color: var(--primary);
+       margin-bottom: 0.4rem;
+   }
+
+   .stat-number {
+       font-size: 1.6rem;
+       font-weight: bold;
+       color: var(--dark-text);
+   }
+
+   .stat-label {
+       font-size: 0.75rem;
+       color: var(--light-text);
+   }
+
+   .sub-text {
+       font-size: 0.65rem;
+       color: var(--secondary);
+   }
+
+   /* الجداول */
+   .dashboard-grid {
+       display: grid;
+       grid-template-columns: 0.6fr 1fr;
+       gap: 1.2rem;
+       margin-bottom: 1.5rem;
+   }
+
+   .data-card {
+       background: var(--white);
+       border-radius: 1.2rem;
+       padding: 1rem;
+       box-shadow: var(--shadow);
+   }
+
+   .card-header {
+       display: flex;
+       align-items: center;
+       gap: 0.6rem;
+       margin-bottom: 0.8rem;
+       border-right: 4px solid var(--primary);
+       padding-right: 0.8rem;
+   }
+
+   .card-header i {
+       font-size: 1.3rem;
+       color: var(--primary);
+   }
+
+   .card-header h3 {
+       font-size: 1rem;
+   }
+
+   .courses-table {
+       width: 100%;
+       border-collapse: collapse;
+   }
+
+   .courses-table th,
+   .courses-table td {
+       padding: 0.6rem;
+       text-align: right;
+       border-bottom: 1px solid #e2e8f0;
+       color: var(--dark);
+       font-size: 0.85rem;
+   }
+
+   .courses-table th {
+       background: #f8fafc;
+       color: var(--primary);
+       font-weight: bold;
+   }
+
+   /* جدول الامتحانات */
+   .exam-schedule {
+       display: flex;
+       flex-direction: column;
+       gap: 0.6rem;
+   }
+
+   .exam-header-row {
+       display: grid;
+       grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+       background: #f1f5f9;
+       padding: 0.5rem;
+       border-radius: 0.6rem;
+       font-weight: bold;
+       color: var(--primary);
+       font-size: 0.8rem;
+   }
+
+   .exam-row {
+       display: grid;
+       grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+       padding: 0.5rem;
+       border-bottom: 1px solid #e2e8f0;
+       font-size: 0.8rem;
+       color: var(--dark);
+   }
+
+   /* الشيتات */
+   .materials-grid {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 0.8rem;
+       margin-top: 0.8rem;
+   }
+
+   .material-card {
+       background: var(--white);
+       padding: 0.8rem;
+       border-radius: 0.8rem;
+       flex: 1;
+       min-width: 150px;
+       display: flex;
+       align-items: center;
+       gap: 0.8rem;
+       transition: 0.2s;
+       text-decoration: none;
+       color: var(--dark-text);
+       font-size: 0.85rem;
+   }
+
+   .material-card:hover {
+       background: var(--primary-light);
+       color: white;
+       transform: translateX(-5px);
+   }
+
+   .material-card i {
+       font-size: 1.5rem;
+   }
+
+   .logout-container {
+       margin-top: 1.5rem;
+       text-align: center;
+   }
+
+   .logout-btn {
+       background: var(--danger);
+       color: var(--white);
+       border: none;
+       padding: 0.6rem 1.5rem;
+       border-radius: 2rem;
+       font-weight: bold;
+       cursor: pointer;
+       transition: 0.2s;
+       font-size: 0.9rem;
+       width: auto;
+   }
+
+   .logout-btn:hover {
+       background: #dc2626;
+       transform: translateY(-2px);
+   }
+
+   .security-footer {
+       text-align: center;
+       margin-top: 1.5rem;
+       padding: 0.8rem;
+       background: #fef3c7;
+       border-radius: 0.8rem;
+       color: #92400e;
+       font-size: 0.75rem;
+   }
+
+   /* النماذج والعناصر المشتركة */
+
+   .form-group {
+       margin-bottom: 1rem;
+       text-align: right;
+   }
+
+   label {
+       display: block;
+       margin-bottom: 0.4rem;
+       font-weight: 600;
+       color: var(--gray);
+       font-size: 0.9rem;
+   }
+
+   input,
+   select,
+   textarea {
+       width: 100%;
+       padding: 0.7rem;
+       border: 2px solid #e2e8f0;
+       border-radius: var(--radius-sm);
+       background: var(--light);
+       transition: var(--transition);
+       font-size: 0.95rem;
+       font-family: inherit;
+       color: var(--dark);
+   }
+
+   input:focus,
+   select:focus,
+   textarea:focus {
+       border-color: var(--primary);
+       outline: none;
+       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+   }
+
+   button {
+       background: linear-gradient(135deg, var(--primary), var(--secondary));
+       color: white;
+       border: none;
+       padding: 0.8rem;
+       width: 100%;
+       border-radius: var(--radius-sm);
+       font-size: 1rem;
+       font-weight: bold;
+       cursor: pointer;
+       transition: var(--transition);
+   }
+
+   button:hover {
+       transform: translateY(-2px);
+       box-shadow: var(--shadow-md);
+   }
+
+   .error-message,
+   .error {
+       color: var(--danger);
+       font-size: 0.7rem;
+       margin-top: 0.25rem;
+       display: block;
+   }
+
+   /* التصميم المتجاوب (Responsive) */
+
+   @media (max-width: 1280px) {
+       .desktop-nav {
+           display: none;
+       }
+
+       .hamburger {
+           display: flex;
+       }
+   }
+
+   @media (max-width: 992px) {
+       .header-section {
+           padding: 0.6rem 0.8rem;
+       }
+
+       .header-section h1 {
+           font-size: 0.9rem;
+       }
+
+       .header-section p {
+           font-size: 0.6rem;
+       }
+
+       .header-section img {
+           width: 42px;
+           height: 42px;
+       }
+
+       .dashboard-grid {
+           grid-template-columns: 1fr;
+           gap: 1rem;
+       }
+   }
+
+   @media (max-width: 768px) {
+
+       .departments,
+       .steps,
+       .contact-grid,
+       .faculty-grid,
+       .news-grid,
+       .achievements-grid {
+           grid-template-columns: 1fr;
+       }
+
+       .achievements-stats {
+           grid-template-columns: repeat(2, 1fr);
+       }
+
+       .stats-grid {
+           grid-template-columns: repeat(2, 1fr);
+       }
+
+       .exam-header-row,
+       .exam-row {
+           grid-template-columns: 1fr 1fr 1fr;
+           font-size: 0.7rem;
+           gap: 0.4rem;
+       }
+
+       .nav-buttons {
+           flex-direction: column;
+       }
+
+       .nav-btn {
+           width: 100%;
+           text-align: center;
+       }
+
+       .result-buttons {
+           flex-direction: column;
+           align-items: stretch;
+       }
+
+       .restart-btn,
+       .register-link {
+           text-align: center;
+           width: 100%;
+       }
+
+       .contact-social {
+           flex-direction: column;
+           text-align: center;
+       }
+
+       .contact-info h3::after {
+           margin: 0.4rem auto 0;
+       }
+
+       .social-links {
+           justify-content: center;
+       }
+
+       .captcha-container {
+           flex-direction: column;
+           align-items: stretch;
+       }
+
+       .captcha-refresh {
+           width: 100%;
+       }
+
+       .rank-item {
+           flex-wrap: wrap;
+       }
+
+       .rank-score {
+           width: 100%;
+           text-align: right;
+           margin-top: 0.4rem;
+       }
+   }
+
+   @media (max-width: 480px) {
+       .header-section section h1 {
+           font-size: 0.65rem;
+       }
+
+       .header-section section p {
+           font-size: 0.45rem;
+       }
+
+       .header-section img {
+           width: 30px;
+           height: 30px;
+       }
+
+       .stats-grid {
+           grid-template-columns: 1fr;
+       }
+
+       .achievements-stats {
+           grid-template-columns: 1fr;
+       }
+
+       footer {
+           padding: 1.2rem 1rem 0.8rem;
+           margin-top: 2rem;
+       }
+   }
+
+   @media (min-width: 1600px) {
+
+       .container,
+       .departments,
+       .steps,
+       .contact-section {
+           max-width: 1400px;
+           margin: 3rem auto;
+       }
+
+       .faculty-grid,
+       .news-grid,
+       .achievements-grid {
+           grid-template-columns: repeat(4, 1fr);
+       }
+   }
+
+   @media print {
+
+       .darkmode-toggle,
+       .scroll-top-btn,
+       .hamburger,
+       .nav-menu,
+       .menu-overlay,
+       button:not(.no-print) {
+           display: none !important;
+       }
+
+       body {
+           background: white;
+           color: black;
+       }
+
+       .card,
+       .container>div,
+       .faculty-card {
+           break-inside: avoid;
+           box-shadow: none;
+           border: 1px solid #ccc;
+       }
+   }

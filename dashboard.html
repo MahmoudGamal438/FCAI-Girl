@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>الملف الأكاديمي - كلية الحاسبات والذكاء الاصطناعي</title>
+    <meta name="description" content="الملف الأكاديمي للطلاب - كلية الحاسبات والذكاء الاصطناعي - جامعة الأزهر بنات">
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%233b82f6'/%3E%3Ctext x='50' y='67' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ==================== Header Section (مدمج) ==================== -->
+    <header class="header-section">
+        <img src="image/logo2.jpeg" alt="شعار الكلية">
+        <section>
+            <h1>كلية الحاسبات والذكاء الاصطناعي</h1>
+            <p>[جامعة الأزهر - بنات] <span> المعلومات الأكاديمية </span></p>
+        </section>
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="index.html">الرئيسيه</a></li>
+                <li><a href="depart.html">التخصصات</a></li>
+                <li><a href="faculty.html">هيئة التدريس</a></li>
+                <li><a href="achievements.html">الإنجازات</a></li>
+                <li><a href="news.html">الأخبار</a></li>
+                <li><a href="exam.html">اختبار القدرات</a></li>
+                <li><a href="faq.html">المساعدة</a></li>
+                <li><a href="registration.html">التسجيل</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="dashboard.html">الملف الأكاديمي</a></li>
+            </ul>
+        </nav>
+        <img src="image/images.jpeg" alt="شعار تكنولوجيا المعلومات">
+    </header>
+
+    <!-- شاشة التحميل / صفحة الدخول -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-university"></i>
+                <h2>البوابة الأكاديمية</h2>
+                <p>يجب تسجيل الدخول لعرض الملف الأكاديمي</p>
+            </div>
+            <form id="studentLoginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-id-card"></i> الرقم الأكاديمي</label>
+                    <input type="text" id="loginId" placeholder="مثال: 20240001" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="loginPassword" placeholder="********" required>
+                </div>
+                <div id="loginError" class="error-message" style="display: none; text-align: center;">❌ رقم أكاديمي أو
+                    كلمة مرور غير صحيحة</div>
+                <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> دخول</button>
+            </form>
+            <div class="demo-info">
+                <p>للاختبار: <strong>20240001</strong> / <strong>student123</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي للطلاب (مخفي حتى تسجيل الدخول) -->
+    <div id="dashboardContent" class="dashboard-container" style="display: none;">
+
+        <!-- بطاقة الترحيب والملخص -->
+        <div class="welcome-card">
+            <div>
+                <h2>مرحباً، <span id="studentName">...</span> 👩‍💻</h2>
+                <p>الرقم الأكاديمي: <strong id="studentId">...</strong> | البريد الإلكتروني: <strong
+                        id="studentEmail">...</strong> | التخصص: <strong id="studentMajor">...</strong></p>
+            </div>
+            <div class="academic-year-badge">
+                <i class="fas fa-calendar-alt"></i> العام الجامعي 2026/2025 - الفصل الدراسي الثاني
+            </div>
+        </div>
+
+        <!-- بطاقات المعدل والساعات -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-number" id="totalGPA">0.0</div>
+                <div class="stat-label">المعدل التراكمي (GPA)</div>
+                <div class="sub-text">من 4.0</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <div class="stat-number" id="semesterGPA">0.0</div>
+                <div class="stat-label">معدل الفصل الحالي</div>
+                <div class="sub-text">تقدير: <span id="gradeEstimate">جيد جداً</span></div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-hourglass-half"></i>
+                <div class="stat-number" id="completedHours">0</div>
+                <div class="stat-label">الساعات المنتهية</div>
+                <div class="sub-text">من 144 ساعة</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-book-open"></i>
+                <div class="stat-number" id="currentHours">0</div>
+                <div class="stat-label">الساعات المسجلة حالياً</div>
+                <div class="sub-text">الفصل الحالي :18 ساعه</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-flag-checkered"></i>
+                <div class="stat-number" id="remainingHours">0</div>
+                <div class="stat-label">المتبقي للتخرج</div>
+                <div class="sub-text"> متبقي 12 ساعة</div>
+            </div>
+        </div>
+
+        <!-- الكورسات المسجلة وجدول الامتحانات -->
+        <div class="dashboard-grid">
+            <!-- الجدول الأيمن: الكورسات المسجلة -->
+            <div class="data-card full-width-mobile">
+                <div class="card-header">
+                    <i class="fas fa-book"></i>
+                    <h3>المقررات الدراسية المسجلة</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="courses-table" id="coursesTable">
+                        <thead>
+                            <tr>
+                                <th>كود المادة</th>
+                                <th>اسم المادة</th>
+                                <th>الساعات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coursesTableBody">
+                            <!-- يتم ملئها بواسطة JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- الجدول الأيسر: جدول الامتحانات -->
+            <div class="data-card">
+                <div class="card-header">
+                    <i class="fas fa-calendar-week"></i>
+                    <h3>جدول الامتحانات النهائية</h3>
+                </div>
+                <div class="exam-schedule">
+                    <div class="exam-header-row">
+                        <span>المادة</span><span>نظري</span><span>التوقيت</span><span>عملي</span><span>التوقيت</span><span>القاعة</span>
+                    </div>
+                    <div id="examList">
+                        <!-- يتم ملئها بواسطة JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الشيتات والمراجعات -->
+        <div class="data-card">
+            <div class="card-header">
+                <i class="fas fa-download"></i>
+                <h3>الشيتات والمراجعات العلمية (Materials)</h3>
+            </div>
+            <div class="materials-grid" id="materialsGrid">
+                <!-- يتم ملئها بواسطة JS -->
+            </div>
+        </div>
+
+        <!-- تحذير أمني -->
+        <div class="security-footer">
+            <i class="fas fa-shield-alt"></i> هذه المعلومات سرية خاصة بالطالب. يمنع مشاركتها مع أي جهة خارجية.
+        </div>
+        <div class="logout-container">
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</button>
+        </div>
+
+    </div>
+
+    <!-- ==================== Footer Section (مدمج) ==================== -->
+    <footer>
+        <div class="contact-social">
+            <div class="contact-info">
+                <h3>تواصل معنا</h3>
+                <p>📍 الحي السابع - مدينه نصر - القاهرة - مصر</p>
+                <p>📧 info@FCAI.azhar.edu.eg</p>
+                <p>📞 +20 100 123 4567</p>
+                <p>📞 متاح من 9 صباحًا - 4 مساءً</p>
+            </div>
+            <div class="social-media">
+                <h3>تابعنا</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <p>&copy; 2025 كلية الحاسبات والذكاء الاصطناعي - جامعة الأزهر بنات. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <button class="darkmode-toggle" id="darkmodeToggle">🌙</button>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
